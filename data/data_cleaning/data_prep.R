@@ -2,11 +2,11 @@
 library(tidyverse)
 
 # import the required file
-demographics_file <- "/Users/lumikang/Documents/GitHub/-replication/data/pilot_results/demographics.csv"
+demographics_file <- "/Users/lumikang/Documents/GitHub/-replication/data/data_cleaning/demographics.csv"
 
 # Use the same raw export(s), in the same order, as the demographics script.
 files <- c(
-  "/Users/lumikang/Documents/GitHub/-replication/data/pilot_results/results_prod-3.csv"
+  "/Users/lumikang/Documents/GitHub/-replication/data/data_cleaning/results_deidentified.csv"
 )
 
 reference_file <- "/Users/lumikang/Documents/GitHub/-replication/data/pilot_results/rawdata.csv"
@@ -17,7 +17,6 @@ demographics <- read_csv(
   demographics_file,
   col_types = cols(
     session_id = col_character(),
-    sona_id = col_character(),
     n_answered = col_integer(),
     n_correct = col_integer()
   )

@@ -1,7 +1,7 @@
 # Removing Personal Identifiable Infos from raw data
 
 # Use the latest cumulative PCIbex export.
-input_file <- "/Users/lumikang/Documents/GitHub/-replication/data/pilot_results/results_prod.csv"
+input_file <- "/Users/lumikang/Documents/UCSD/26-27/26Fall/Psyc201/raw/results_combined.csv"
 output_file <- "results_deidentified.csv"
 
 if (!file.exists(input_file)) {

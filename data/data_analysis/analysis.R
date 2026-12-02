@@ -116,4 +116,3 @@ print(spill2_results, preview = "docx")
 
 data_spill2 %>% group_by(plausibility) %>%
   summarize(mean(RT))
-

@@ -2,7 +2,7 @@
 library(tidyverse)
 library(ggplot2)
 
-data <- read_csv('/Users/lumikang/Documents/GitHub/-replication/data/pilot_results/analysis_data.csv')
+data <- read_csv('/Users/lumikang/Documents/GitHub/-replication/data/data_cleaning/analysis_data.csv')
 
 # Data preprocessing
 # [Critical]
@@ -96,7 +96,7 @@ rt_plot <- ggplot(
     show.legend = FALSE) +
   geom_point(size = 2.5) +
   scale_y_continuous(breaks = seq(240, 340, by = 20)) +
-  coord_cartesian(ylim = c(240, 340), expand = FALSE) +
+  coord_cartesian(ylim = c(225, 350), expand = FALSE) +
   scale_x_discrete(labels = c("critical", "spill1", "spill2", "spill3", "spill4", "spill5")) +
   scale_color_manual(
     name = "conditions",
