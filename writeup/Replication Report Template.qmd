@@ -31,14 +31,16 @@ My research background is primarily qualitative and theory-focused and I began c
 I conducted simulation-based power analysis using the original data and fitted linear mixed-effects models with an unadjusted significance threshold of ⍺ = 0.05. My primary interest is the main effect of plausibility at Spill3, where the original estimated effect was β = 0.04649 on the log reading-time scale. Estimated power was 95% with 40 participants (95% Monte Carlo CI [88.72%, 98.36%]; 100 simulations), exceeding the 70% and 90% targets and reaching the 95% target in the point estimate. I also examined the plausibility effect at Spill2 (β - 0.04954), where estimated power was lower. Based on 1000 simulations per sample size, estimated power was 82.5% with 48 participants, 84.9% with 52 participants, and approximately 89% with 60 participants. With 104 participants, estimated power was 96% although this estimate was based on only 100 simulations. These results suggest that Spill2 requires a larger sample than Spill3 to detect the original estimated effect.
 
 ```{r}
-# Poweranalysis for Jiang & Filik (2025)
+# Power analysis for Jiang & Filik (2025)
+# Library
 library(tidyverse)
 library(lmerTest)
 library(lme4)
 library(rempsyc)
 library(simr)
 
-full_data <- read_csv("/Users/lumikang/Documents/GitHub/-replication/original_paper/data/rawdata.csv")
+# Import data
+full_data <- readr::read_csv("../original_paper/data/rawdata.csv")
 full_data
 
 # Data preprocessing
@@ -335,6 +337,181 @@ Following the original study, I will exclude participants whose overall accuracy
 Data analysis will be performed over six regions of interest separately: one critical region and five spillover regions. First, I will remove the response times for the comprehension questions below 100 ms or above 5,000 ms as 100 ms is too short to make the decision for the question and 5,000 ms is considered too long than required. For the reading times, I will prune those that are over 2.5 SDs from the grand mean. Data within the range will be included in the analysis, regardless of the accuracy on comprehension questions. 
 
 ```{r}
+# Removing Personal Identifiable Infos from raw data
+# Use the latest cumulative PCIbex export.
+input_file <- "../data/data_cleaning/results_combined.csv"
+output_file <- "results_deidentified.csv"
+
+if (!file.exists(input_file)) {
+  stop("Input file not found: ", input_file)
+}
+
+lines <- readLines(input_file, warn = FALSE, encoding = "UTF-8")
+
+# Remove header lines that contain the export date and time.
+lines <- lines[!grepl("^\\s*#\\s*Results on\\b", lines, perl = TRUE)]
+
+# Keep the PCIbex column definitions and blank lines.
+is_data <- !grepl("^\\s*(#|$)", lines, perl = TRUE)
+data_lines <- lines[is_data]
+
+if (!length(data_lines)) {
+  stop("No PCIbex data rows found.")
+}
+
+# Match fields 1 through 12. Keep fields 2 through 11 and the
+# surrounding commas, leaving fields 1 and 12 empty.
+timestamp_pattern <- "^[^,]*(,(?:[^,]*,){10})[^,]*(,|$)"
+
+if (!all(grepl(timestamp_pattern, data_lines, perl = TRUE))) {
+  stop("At least one data row has fewer than 12 fields.")
+}
+
+lines[is_data] <- sub(
+  timestamp_pattern,
+  "\\1\\2",
+  data_lines,
+  perl = TRUE
+)
+
+# Save a separate copy and print its full path.
+writeLines(lines, output_file, useBytes = TRUE)
+message("Saved ", length(data_lines), " data rows to ", normalizePath(output_file))
+
+## Raw data cleaning for demographics
+# Use the latest cumulative export:
+files <- c("../data/data_cleaning/results_deidentified.csv")
+
+read_pcibex <- function(path) {
+  lines <- read_lines(path)
+  
+  # Check whether each data row has a sonaID column
+  has_sona <- TRUE
+  data_lines <- character()
+  missing_sona <- logical()
+  
+  for (line in lines) {
+    if (str_detect(line, "^#\\s*13\\.\\s*sonaID\\.")) {
+      has_sona <- TRUE
+    } else if (str_detect(line, "^#\\s*13\\.\\s*disorders\\.")) {
+      has_sona <- FALSE
+    }
+    
+    if (!str_detect(line, "^\\s*(#|$)")) {
+      data_lines <- c(data_lines, line)
+      missing_sona <- c(missing_sona, !has_sona)
+    }
+  }
+  
+  dat <- read.csv(
+    text = data_lines,
+    header = FALSE,
+    col.names = paste0("V", 1:26),
+    colClasses = "character",
+    fill = TRUE,
+    comment.char = ""
+  )
+  
+  # Insert an empty V13 for rows without a sonaID column.
+  # This restores the original positions of all later columns.
+  if (any(missing_sona)) {
+    dat[missing_sona, 14:26] <- dat[missing_sona, 13:25]
+    dat[missing_sona, 13] <- NA_character_
+  }
+  
+  dat |>
+    as_tibble() |>
+    mutate(
+      source_file = path,
+      source_row = row_number()
+    )
+}
+
+raw <- map(files, read_pcibex) |>
+  list_rbind() |>
+  mutate(submission = str_c(V1, V2, sep = ":"))
+
+overlap <- raw |>
+  distinct(submission, source_file) |>
+  count(submission) |>
+  filter(n > 1)
+
+if (nrow(overlap) > 0) {
+  stop("Some submissions appear in multiple files. Check which exports you selected.")
+}
+
+raw <- raw |>
+  mutate(session_id = sprintf("S%03d", match(submission, unique(submission))))
+
+# 1. Demographics ---------------------------------------------------------
+demo_answers <- raw |>
+  filter(V6 == "participants", V10 == "_Trial_", V11 == "End") |>
+  distinct(session_id, .keep_all = TRUE) |>
+  transmute(
+    session_id,
+    age = parse_integer(V17, na = c("", "NULL", "undefined")),
+    gender = V16,
+    native_english = V15,
+    disorders = V14
+  ) |>
+  mutate(across(
+    c(gender, native_english, disorders),
+    ~ replace(.x, .x %in% c("", "NULL", "undefined"), NA_character_)
+  ))
+
+session_lists <- raw |>
+  filter(
+    V6 == "experiment",
+    V8 == "Controller-SelfPacedReadingParadigmSentence",
+    V22 == "critical",
+    !is.na(V18),
+    !V18 %in% c("", "NULL", "undefined")
+  ) |>
+  distinct(session_id, list_number = V18) |>
+  group_by(session_id) |>
+  summarise(
+    list_number = str_c(sort(unique(list_number)), collapse = ", "),
+    .groups = "drop"
+  )
+
+demographics <- raw |>
+  distinct(session_id) |>
+  left_join(session_lists, by = "session_id") |>
+  left_join(demo_answers, by = "session_id")
+
+# Accuracy on comprehension questions
+comprehension <- raw |>
+  filter(
+    V6 == "experiment",
+    V8 == "Selector",
+    V9 == "answer",
+    V10 == "Selection",
+    V11 %in% c("answer_correct", "answer_wrong")
+  ) |>
+  transmute(
+    session_id,
+    list_number = V18,
+    trial = as.integer(V19),
+    item = V20,
+    condition = V21,
+    item_type = V22,
+    correct = V11 == "answer_correct"
+  )
+
+accuracy_by_session <- comprehension |>
+  group_by(session_id) |>
+  summarise(
+    n_answered = n(),
+    n_correct = sum(correct),
+    accuracy_pct = round(100 * n_correct / n_answered, 1),
+    .groups = "drop"
+  )
+
+demographics <- demographics |>
+  left_join(accuracy_by_session, by = "session_id")
+
+write_csv(demographics, "demographics.csv", na = "")
+
 
 ```
 
@@ -367,21 +544,353 @@ Data preparation following the analysis plan.
 	
 ```{r include=F}
 ### Data Preparation
-
-
 #### Load Relevant Libraries and Functions
-library(here)
-library(tidyverse)
+## Data Prep using demographics
+# import the required file
+demographics_file <- "../data/data_cleaning/demographics.csv"
 
-#### Import data
+# Use the same raw export(s), in the same order, as the demographics script.
+files <- c(
+  "../data/data_cleaning/results_deidentified.csv"
+)
 
+reference_file <- "../data/pilot_results/rawdata.csv"
+output_file <- "analysis_data.csv"
 
 #### Data exclusion / filtering
+# 1. Keep participants with at least 80% comprehension accuracy.
+demographics <- read_csv(
+  demographics_file,
+  col_types = cols(
+    session_id = col_character(),
+    n_answered = col_integer(),
+    n_correct = col_integer()
+  )
+)
 
+eligible_session_ids <- demographics |>
+  filter(n_answered > 0, n_correct / n_answered >= 0.80) |>
+  distinct(session_id) |>
+  pull(session_id)
+
+if (!length(eligible_session_ids)) {
+  stop("No sessions meet the 80% comprehension accuracy criterion.")
+}
+
+eligible_demographics <- demographics |>
+  filter(session_id %in% eligible_session_ids)
+
+View(eligible_demographics)
+
+# 2. Read the raw file and recreate the eligible participants list
+read_pcibex <- function(path) {
+  lines <- read_lines(path)
+  
+  # Check whether each data row has a sonaID column
+  has_sona <- TRUE
+  data_lines <- character()
+  missing_sona <- logical()
+  
+  for (line in lines) {
+    if (str_detect(line, "^#\\s*13\\.\\s*sonaID\\.")) {
+      has_sona <- TRUE
+    } else if (str_detect(line, "^#\\s*13\\.\\s*disorders\\.")) {
+      has_sona <- FALSE
+    }
+    
+    if (!str_detect(line, "^\\s*(#|$)")) {
+      data_lines <- c(data_lines, line)
+      missing_sona <- c(missing_sona, !has_sona)
+    }
+  }
+  
+  dat <- read.csv(
+    text = data_lines,
+    header = FALSE,
+    col.names = paste0("V", 1:26),
+    colClasses = "character",
+    fill = TRUE,
+    comment.char = ""
+  )
+  
+  # Insert an empty V13 for rows without a sonaID column.
+  # This restores the original positions of all later columns.
+  if (any(missing_sona)) {
+    dat[missing_sona, 14:26] <- dat[missing_sona, 13:25]
+    dat[missing_sona, 13] <- NA_character_
+  }
+  
+  dat |>
+    as_tibble() |>
+    mutate(
+      source_file = path,
+      source_row = row_number()
+    )
+}
+
+raw <- map(files, read_pcibex) |>
+  list_rbind() |>
+  mutate(
+    submission = str_c(V1, V2, sep = ":"),
+    session_id = sprintf("S%03d", match(submission, unique(submission)))
+  )
+
+overlapping_submissions <- raw |>
+  distinct(submission, source_file) |>
+  count(submission) |>
+  filter(n > 1)
+
+if (nrow(overlapping_submissions) > 0) {
+  stop("Some submissions appear in multiple raw exports.")
+}
+
+if (!all(eligible_session_ids %in% raw$session_id)) {
+  stop("Some eligible session IDs are missing from the raw export.")
+}
+
+rt_log_key <- setdiff(paste0("V", 1:26), "V24")
+
+raw <- raw |>
+  mutate(
+    is_critical_word = coalesce(
+      V6 == "experiment" &
+        V8 == "Controller-SelfPacedReadingParadigmSentence" &
+        V22 == "critical",
+      FALSE
+    )
+  ) |>
+  filter(
+    !is_critical_word |
+      !duplicated(pick(all_of(rt_log_key)))
+  ) |>
+  select(-is_critical_word)
+
+# 3. Extract the RTs of the critical words and 5 spillover regions
+critical <- raw |>
+  filter(
+    session_id %in% eligible_session_ids,
+    V6 == "experiment",
+    V8 == "Controller-SelfPacedReadingParadigmSentence",
+    V22 == "critical"
+  ) |>
+  transmute(
+    session_id,
+    list_number = as.integer(V18),
+    trial = as.integer(V19),
+    item = as.integer(V20),
+    condition = V21,
+    item_order = V4,
+    inner_element = V5,
+    word_position = as.integer(V10),
+    sentence_length = lengths(strsplit(V25, "*", fixed = TRUE)),
+    words_from_end = sentence_length - word_position + 1L,
+    word = map_chr(V11, URLdecode),
+    rt_ms = as.numeric(V23),
+    source_file,
+    source_row
+  )
+
+if (!nrow(critical) ||
+    anyNA(critical$words_from_end) ||
+    any(critical$sentence_length < 6L |
+        critical$word_position < 1L |
+        critical$words_from_end < 1L)) {
+  stop("Check the critical trials and logged word positions.")
+}
+
+last6 <- critical |>
+  filter(between(words_from_end, 1L, 6L)) |>
+  group_by(session_id, item_order, inner_element, word_position) |>
+  mutate(repeated_word_record = n() > 1L) |>
+  ungroup()
+
+# 4. Trim reading times
+rt_bounded <- last6 |>
+  filter(between(rt_ms, 100, 5000))
+
+if (nrow(rt_bounded) < 2L) {
+  stop("Need at least two word RTs after the 100–5000 ms filter.")
+}
+
+grand_mean <- mean(rt_bounded$rt_ms)
+grand_sd <- sd(rt_bounded$rt_ms)
+
+rt_prepared <- rt_bounded |>
+  filter(between(rt_ms, grand_mean - 2.5 * grand_sd, grand_mean + 2.5 * grand_sd))
+
+trimming_summary <- tibble(
+  eligible_sessions = length(eligible_session_ids),
+  before_trimming = nrow(last6),
+  removed_by_absolute_bounds = nrow(last6) - nrow(rt_bounded),
+  removed_by_2_5sd = nrow(rt_bounded) - nrow(rt_prepared),
+  retained = nrow(rt_prepared),
+  grand_mean_ms = grand_mean,
+  grand_sd_ms = grand_sd
+)
+
+print(trimming_summary)
+
+# 5. Format rt for data analysis
+condition_key <- tribble(
+  ~condition, ~context,      ~plausibility,
+  "A",        "realistic",   "implausible",
+  "B",        "unrealistic", "plausible",
+  "C",        "unrealistic", "implausible",
+  "D",        "realistic",   "plausible"
+)
+
+position_labels <- c("critical", paste0("spill", 1:5))
+
+analysis_data <- rt_prepared |>
+  mutate(
+    subject = session_id,
+    list = list_number,
+    position = factor(
+      position_labels[7L - words_from_end],
+      levels = position_labels
+    ),
+    CL = sentence_length
+  ) |>
+  left_join(condition_key, by = "condition", relationship = "many-to-one") |>
+  arrange(subject, item, position) |>
+  select(subject, list, item, position, context, plausibility, CL, RT = rt_ms)
+
+
+if (anyNA(analysis_data$CL)) {
+  stop("Some item/condition combinations did not match the reference CL values.")
+}
+
+if (anyDuplicated(analysis_data[c("subject", "item", "position")])) {
+  stop("More than one RT remains for a subject/item/position.")
+}
+
+write_csv(analysis_data, output_file)
 #### Prepare data for analysis - create columns etc.
 ```
 
 ### Confirmatory analysis
+```{r}
+# Data analysis adapted from Jiang & Filik (2025)
+# Library
+library(tidyverse)
+library(lmerTest)
+library(lme4)
+library(rempsyc)
+
+full_data <- read_csv("../data/pilot_results/analysis_data.csv")
+full_data
+
+# Data preprocessing
+# Exclude the extremes for spill region 2 and 3
+# [Spill2]
+spill2_1 <- filter(full_data, position == "spill2")
+spill2_2 <- filter(spill2_1, RT < 5000 & RT > 100)
+data_spill2 <- filter(spill2_2, 
+                      RT < mean(RT) + 2.5 * sd(RT) & 
+                        RT > mean(RT) - 2.5 * sd(RT))
+
+# [Spill3]
+spill3_1 <- filter(full_data, position == "spill3")
+spill3_2 <- filter(spill3_1, RT < 5000 & RT > 100)
+data_spill3 <- filter(spill3_2, 
+                      RT < mean(RT) + 2.5 * sd(RT) &
+                        RT > mean(RT) - 2.5 * sd(RT))
+
+# Prepare data for lmm analysis
+# [Spill3]
+data_spill3$context <- as.factor(data_spill3$context)
+data_spill3$context <-relevel(data_spill3$context,
+                              ref = "realistic")
+contrasts(data_spill3$context) <- c(-0.5, 0.5)
+
+data_spill3$plausibility <- as.factor(data_spill3$plausibility)
+data_spill3$plausibility <- relevel(data_spill3$plausibility,
+                                    ref = "plausible")
+contrasts(data_spill3$plausibility) <- c(-0.5, 0.5)
+
+data_spill3$subject <- as.factor(data_spill3$subject)
+data_spill3$item <- as.factor(data_spill3$item)
+data_spill3$RT <- as.numeric(data_spill3$RT)
+
+data_spill3 <- data_spill3 %>%
+  mutate(z_CL = scale(CL)) %>%
+  select(subject, item, context, plausibility, z_CL, RT)
+
+# context * plausibility * Z_CL + (1|item) +(1|subject)
+spill3_mdl <- lmer(log(RT) ~ 1 + context * plausibility * z_CL + (1|item) + (1|subject),
+                   data = data_spill3,
+                   control = lmerControl(optimizer = "bobyqa",
+                                         optCtrl = list(maxfun = 1e6)))
+summary(spill3_mdl)
+
+spill3_results <- as.data.frame(summary(spill3_mdl)$coefficients)
+spill3_CI <- confint(spill3_mdl)
+spill3_results <- cbind(spill3_results, spill3_CI[4:11,])
+spill3_results <- tibble::rownames_to_column(spill3_results, "Fixed effects")
+names(spill3_results) <- c("Fixed effects",
+                           "β", "SE", "df",
+                           "t", "p", "CI_lower", "CI_upper")
+
+spill3_results <- spill3_results %>%
+  mutate(p = p.adjust(p, method = "bonferroni")) %>%
+  select("Fixed effects",
+         "β", "SE", "t",
+         "p", "CI_lower", "CI_upper")
+
+spill3_results <- nice_table(spill3_results)
+print(spill3_results, preview = "docx")
+
+data_spill3 %>% group_by(plausibility) %>%
+  summarise(mean(RT))
+
+# [Spill2]
+data_spill2$context <- as.factor(data_spill2$context)
+data_spill2$context <-relevel(data_spill2$context,
+                              ref = "realistic")
+contrasts(data_spill2$context) <- c(-0.5, 0.5)
+
+data_spill2$plausibility <- as.factor(data_spill2$plausibility)
+data_spill2$plausibility <- relevel(data_spill2$plausibility,
+                                    ref = "plausible")
+contrasts(data_spill2$plausibility) <- c(-0.5, 0.5)
+
+data_spill2$subject <- as.factor(data_spill2$subject)
+data_spill2$item <- as.factor(data_spill2$item)
+data_spill2$RT <- as.numeric (data_spill2$RT)
+
+data_spill2 <- data_spill2 %>%
+  mutate(z_CL = scale(CL)) %>%
+  select(subject, item, context, plausibility, z_CL, RT)
+
+# Fit the model
+# context * plausibility * z_cl + (1+plausibility|item) + (1|subject)
+spill2_mdl <- lmer(log(RT) ~ 1 + context * plausibility *z_CL + (1+plausibility|item) + (1|subject),
+                   data = data_spill2)
+summary(spill2_mdl)
+
+spill2_results <-
+  as.data.frame(summary(spill2_mdl)$coefficients)
+spill2_CI <- confint(spill2_mdl)
+spill2_results<-cbind(spill2_results,
+                      spill2_CI[4:11,])
+
+spill2_results <- tibble::rownames_to_column(spill2_results, "Fixed effects")
+names(spill2_results) <- c("Fixed effects",
+                           "β", "SE", "df",
+                           "t", "p", "CI_lower", "CI_upper")
+spill2_results <- spill2_results %>%
+  mutate(p = p.adjust(p, method = "bonferroni")) %>%
+  select("Fixed effects",
+         "β", "SE", "t",
+         "p", "CI_lower", "CI_upper")
+
+spill2_results <- nice_table(spill2_results)
+print(spill2_results, preview = "docx")
+
+data_spill2 %>% group_by(plausibility) %>%
+  summarize(mean(RT))
+
+```
 
 The analyses as specified in the analysis plan.  
 
