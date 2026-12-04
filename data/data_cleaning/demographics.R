@@ -133,3 +133,4 @@ demographics <- demographics |>
   left_join(accuracy_by_session, by = "session_id")
 
 write_csv(demographics, "demographics.csv", na = "")
+
