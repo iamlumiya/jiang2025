@@ -531,6 +531,9 @@ You can comment this section out prior to final report with data collection.
 #### Actual Sample
   Sample size, demographics, data exclusions based on rules spelled out in analysis plan
 
+Seventy seven participants were recruited through UCSD SONA. Twenty three participants were excluded due to the lower accuracy in the comprehension tasks (below 80%), leaving the final sample of 54 participants (62 Female, 14 Male, and 1  Non-binary; Mean age = 19.94, SD = 1.23; Range: 18-24). 
+
+
 #### Differences from pre-data collection methods plan
   Any differences from what was described as the original plan, or “none”.
 
@@ -542,7 +545,7 @@ You can comment this section out prior to final report with data collection.
 
 Data preparation following the analysis plan.
 	
-```{r include=F}
+```{r}
 ### Data Preparation
 #### Load Relevant Libraries and Functions
 ## Data Prep using demographics
