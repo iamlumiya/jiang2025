@@ -525,24 +525,15 @@ Last, the complete set of filler items and comprehension questions is not curren
 
 
 ### Methods Addendum (Post Data Collection)
-
-You can comment this section out prior to final report with data collection.
-
 #### Actual Sample
-  Sample size, demographics, data exclusions based on rules spelled out in analysis plan
-
-Seventy seven participants were recruited through UCSD SONA. Twenty three participants were excluded due to the lower accuracy in the comprehension tasks (below 80%), leaving the final sample of 54 participants (62 Female, 14 Male, and 1  Non-binary; Mean age = 19.94, SD = 1.23; Range: 18-24). 
-
+Seventy seven participants were recruited through UC San Diego's SONA participant pool. Twenty three participants were excluded because their accuracy on the comprehension question was below 80%, yielding a final sample of 54 participants (44 Female, 9 Male, and 1  Non-binary). Participants ranged in age from 18 to 24 (M = 20.02, SD = 1.23).
+All participants in the final sample were UC San Diego undergraduates and native English speakers with no history of neurological or psychiatric diagnoses. They participated voluntarily and received course credit.
 
 #### Differences from pre-data collection methods plan
-  Any differences from what was described as the original plan, or “none”.
-
+“none”
 
 ## Results
-
-
 ### Data preparation
-
 Data preparation following the analysis plan.
 	
 ```{r}
@@ -893,6 +884,20 @@ data_spill2 %>% group_by(plausibility) %>%
 
 ```
 
+### Plot
+```{r}
+# package
+library(png)
+
+# Side-by-side layout
+layout-ncol: 2
+
+# Importing the orginal plot
+knitr::include_graphics("../original_paper/Figure2.png")
+
+# Plotting for the replication results
+
+```
 The analyses as specified in the analysis plan.  
 
 *Side-by-side graph with original graph is ideal here*
