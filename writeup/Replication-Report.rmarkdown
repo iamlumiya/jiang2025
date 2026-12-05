@@ -890,9 +890,9 @@ data_spill2 %>% group_by(plausibility) %>%
 library(png)
 
 # Side-by-side layout
-layout-ncol: 2
+#layout-ncol: 2
 
-# Importing the orginal plot
+# Importing the original plot
 knitr::include_graphics("../original_paper/Figure2.png")
 
 # Plotting for the replication results
