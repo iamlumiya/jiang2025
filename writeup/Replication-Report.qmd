@@ -1086,10 +1086,10 @@ region_rt_no_trim <- bind_rows(
   mutate(spillover_minus_critical = spillover - critical)
 
 # Does the replication-original difference vary by region?
-t.test(spillover_minus_critical ~ study, data = region_rt)
+t.test(spillover_minus_critical ~ study, data = region_rt_no_trim)
 
 # How large is the difference in each region?
-region_rt |>
+region_rt_no_trim |>
   group_by(study) |>
   summarise(
     n = n(),
@@ -1099,19 +1099,18 @@ region_rt |>
   )
 
 # With trimming
-original_rt_t <- bind_rows(
-  original_rt |> mutate(position %in% regions, between(RT, 100, 5000)) |>
+trim_rt <- function(data) {
+  data |>
+    ungroup() |>
+    filter(position %in% regions, between(RT, 100, 5000)) |>
     filter(between(RT, mean(RT) - 2.5 * sd(RT),
                    mean(RT) + 2.5 * sd(RT)))
-)
+}
 
-replication_rt_t <- bind_rows(
-  replication_rt |> mutate(position %in% regions, between(RT, 100, 5000)) |>
-    filter(between(RT, mean(RT) - 2.5 * sd(RT),
-                   mean(RT) + 2.5 * sd(RT)))
-)
+original_rt_t <- trim_rt(original_rt)
+replication_rt_t <- trim_rt(replication_rt)
 
-region_rt_no_trim <- bind_rows(
+region_rt_trim <- bind_rows(
   original_t = original_rt_t |> mutate(subject = as.character(subject)),
   replication_t = replication_rt_t |> mutate(subject, as.character(subject)),
   .id = "study"
@@ -1124,10 +1123,10 @@ region_rt_no_trim <- bind_rows(
   mutate(spillover_minus_critical = spillover - critical)
 
 # Does the replication-original difference vary by region?
-t.test(spillover_minus_critical ~ study, data = region_rt_no_trim)
+t.test(spillover_minus_critical ~ study, data = region_rt_trim)
 
 # How large is the difference in each region?
-region_rt |>
+region_rt_trim |>
   group_by(study) |>
   summarise(
     n = n(),
@@ -1143,7 +1142,7 @@ region_rt |>
 ### Summary of Replication Attempt
 The replication reproduced the primary plausibility effect at Spill3 (Original β = .05, p = <.001; Replication β = .04, p = .008). The plausibility effect at Spill 2 and the context-by-plausibility interaction at Spill 5 were in the same direction as in the original study, but both estimates were smaller and neither reached significance. The smaller replication sample may have limited the precision of these estimates. The power analysis estimated 84.9% power with 53 participants to detect the original Spill 2 effect at an unadjusted α of .05. The final reading time analyses included 53 participants after exclusions.
 
-Reading times were descriptively shorter in the replication, raising the possibility that a processing effect with a similar time course in milliseconds could appear at a later word position. In an exploratory analysis, we examined whether the difference between mean spillover and critical word reading times varied across studies. After trimming the RTs, spillover words were on average 24.60 ms slower than the critical word in the original study and 21.44 ms slower in the replication. The estimated difference in slowdown was 3.16 ms (original minus replication), 95% CI [-3.57, 9.88], t(114.92) = 0.93, p = .355. With the raw data, that is, without RT trimming, the estimated difference was larger (18.09 ms), 95% CI [4.29, 31.89], t(138.43) = 2.59, p = .011. Because the comparision pooled across plausbility conditions and spillover positions, it leaves open whether the plausibility effect emerged at a later word position. 
+Reading times were descriptively shorter in the replication, raising the possibility that a processing effect with a similar time course in milliseconds could appear at a later word position. In an exploratory analysis, we examined whether the difference between mean spillover and critical word reading times varied across studies. After trimming the RTs, spillover words were on average 24.60 ms slower than the critical word in the original study and 21.44 ms slower in the replication. The estimated difference in slowdown was 3.16 ms (original minus replication), 95% CI [-3.57, 9.88], t(114.92) = 0.93, p = .355. With the raw data, that is, without RT trimming, the estimated difference was larger (18.09 ms), 95% CI [4.29, 31.89], t(138.43) = 2.59, p = .01. Because the comparison pooled across plausibility conditions and spillover positions, it leaves open whether the plausibility effect emerged at a later word position. 
 
 ### Commentary
 

@@ -210,7 +210,7 @@
 \title{Replication of Study Expecting the unexpected by Jiang \& Filik
 (2025, Memory \& Cognition)}
 \author{Lumi Kang}
-\date{2026-12-04}
+\date{2026-12-06}
 \begin{document}
 \maketitle
 
@@ -396,29 +396,6 @@ dbl (5): subject, list, item, CL, RT
 
 i Use `spec()` to retrieve the full column specification for this data.
 i Specify the column types or set `show_col_types = FALSE` to quiet this message.
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{full\_data}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-# A tibble: 14,976 x 8
-   subject  list  item position context   plausibility    CL    RT
-     <dbl> <dbl> <dbl> <chr>    <chr>     <chr>        <dbl> <dbl>
- 1       1     1     1 critical realistic plausible       30   101
- 2       1     1     1 spill1   realistic plausible       30    71
- 3       1     1     1 spill2   realistic plausible       30   195
- 4       1     1     1 spill3   realistic plausible       30   217
- 5       1     1     1 spill4   realistic plausible       30   417
- 6       1     1     1 spill5   realistic plausible       30   279
- 7       1     1     2 critical realistic implausible     28   226
- 8       1     1     2 spill1   realistic implausible     28   199
- 9       1     1     2 spill2   realistic implausible     28   251
-10       1     1     2 spill3   realistic implausible     28    82
-# i 14,966 more rows
 \end{verbatim}
 
 \begin{Shaded}
@@ -816,7 +793,7 @@ Test: t-test with Satterthwaite degrees of freedom (package lmerTest)
 
 Based on 100 simulations, (0 errors, 0 warnings, 10 messages)
 
-Time elapsed: 0 h 0 m 14 s
+Time elapsed: 0 h 0 m 15 s
 
 nb: result might be an observed power calculation
 \end{verbatim}
@@ -927,7 +904,7 @@ by number of levels in subject:
 
 (0 errors, 2 warnings, 30 messages)
 
-Time elapsed: 0 h 0 m 8 s
+Time elapsed: 0 h 0 m 9 s
 \end{verbatim}
 
 \begin{Shaded}
@@ -968,7 +945,7 @@ Time elapsed: 0 h 0 m 8 s
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{Replication-Report_files/figure-pdf/unnamed-chunk-2-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{Replication-Report_files/figure-pdf/Power analysis-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1015,7 +992,7 @@ by number of levels in subject:
 
 (0 errors, 96 warnings, 440 messages)
 
-Time elapsed: 0 h 9 m 2 s
+Time elapsed: 0 h 9 m 10 s
 \end{verbatim}
 
 \begin{Shaded}
@@ -1055,7 +1032,7 @@ Time elapsed: 0 h 9 m 2 s
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{Replication-Report_files/figure-pdf/unnamed-chunk-2-2.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{Replication-Report_files/figure-pdf/Power analysis-2.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1352,7 +1329,7 @@ Time elapsed: 0 h 0 m 7 s
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{Replication-Report_files/figure-pdf/unnamed-chunk-2-3.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{Replication-Report_files/figure-pdf/Power analysis-3.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1524,7 +1501,7 @@ Saved 353963 data rows to /Users/lumikang/Documents/GitHub/-replication/writeup/
 \begin{Highlighting}[]
 \DocumentationTok{\#\# Raw data cleaning for demographics}
 \CommentTok{\# Use the latest cumulative export:}
-\NormalTok{files }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"../data/data\_cleaning/results\_deidentified.csv"}\NormalTok{)}
+\NormalTok{files }\OtherTok{\textless{}{-}} \StringTok{"../data/data\_cleaning/results\_deidentified.csv"}
 
 \NormalTok{read\_pcibex }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(path) \{}
 \NormalTok{  lines }\OtherTok{\textless{}{-}} \FunctionTok{read\_lines}\NormalTok{(path)}
@@ -1587,7 +1564,7 @@ Saved 353963 data rows to /Users/lumikang/Documents/GitHub/-replication/writeup/
 \NormalTok{raw }\OtherTok{\textless{}{-}}\NormalTok{ raw }\SpecialCharTok{|\textgreater{}}
   \FunctionTok{mutate}\NormalTok{(}\AttributeTok{session\_id =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"S\%03d"}\NormalTok{, }\FunctionTok{match}\NormalTok{(submission, }\FunctionTok{unique}\NormalTok{(submission))))}
 
-\CommentTok{\# 1. Demographics {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\CommentTok{\# Demographics {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
 \NormalTok{demo\_answers }\OtherTok{\textless{}{-}}\NormalTok{ raw }\SpecialCharTok{|\textgreater{}}
   \FunctionTok{filter}\NormalTok{(V6 }\SpecialCharTok{==} \StringTok{"participants"}\NormalTok{, V10 }\SpecialCharTok{==} \StringTok{"\_Trial\_"}\NormalTok{, V11 }\SpecialCharTok{==} \StringTok{"End"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
   \FunctionTok{distinct}\NormalTok{(session\_id, }\AttributeTok{.keep\_all =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
@@ -1692,25 +1669,25 @@ affect task demands, accuracy, and participants exclusions.
 \subsubsection{Methods Addendum (Post Data
 Collection)}\label{methods-addendum-post-data-collection}
 
-You can comment this section out prior to final report with data
-collection.
-
 \paragraph{Actual Sample}\label{actual-sample}
 
-Sample size, demographics, data exclusions based on rules spelled out in
-analysis plan
+Seventy seven participants were recruited through UC San Diego's SONA
+participant pool. Twenty three participants were excluded because their
+accuracy on the comprehension question was below 80\%, yielding a final
+sample of 54 participants (44 Female, 9 Male, and 1 Non-binary).
+Participants ranged in age from 18 to 24 (M = 20.02, SD = 1.23). All
+participants in the final sample were UC San Diego undergraduates and
+native English speakers with no history of neurological or psychiatric
+diagnoses. They participated voluntarily and received course credit.
 
-Seventy seven participants were recruited through UCSD SONA. Twenty
-three participants were excluded due to the lower accuracy in the
-comprehension tasks (below 80\%), leaving the final sample of 54
-participants (62 Female, 14 Male, and 1 Non-binary; Mean age = 19.94, SD
-= 1.23; Range: 18-24).
+One of the 54 eligible participants had no reading times within 100-5000
+ms inclusion window across six regions of interest. The final reading
+time analyses therefore included 53 participants.
 
 \paragraph{Differences from pre-data collection methods
 plan}\label{differences-from-pre-data-collection-methods-plan}
 
-Any differences from what was described as the original plan, or
-``none''.
+``none''
 
 \subsection{Results}\label{results}
 
@@ -1727,11 +1704,8 @@ Data preparation following the analysis plan.
 \NormalTok{demographics\_file }\OtherTok{\textless{}{-}} \StringTok{"../data/data\_cleaning/demographics.csv"}
 
 \CommentTok{\# Use the same raw export(s), in the same order, as the demographics script.}
-\NormalTok{files }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
-  \StringTok{"../data/data\_cleaning/results\_deidentified.csv"}
-\NormalTok{)}
+\NormalTok{deidentified\_files }\OtherTok{\textless{}{-}}  \StringTok{"../data/data\_cleaning/results\_deidentified.csv"}
 
-\NormalTok{reference\_file }\OtherTok{\textless{}{-}} \StringTok{"../data/pilot\_results/rawdata.csv"}
 \NormalTok{output\_file }\OtherTok{\textless{}{-}} \StringTok{"analysis\_data.csv"}
 
 \DocumentationTok{\#\#\#\# Data exclusion / filtering}
@@ -1753,9 +1727,6 @@ Data preparation following the analysis plan.
 \ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{length}\NormalTok{(eligible\_session\_ids)) \{}
   \FunctionTok{stop}\NormalTok{(}\StringTok{"No sessions meet the 80\% comprehension accuracy criterion."}\NormalTok{)}
 \NormalTok{\}}
-
-\NormalTok{eligible\_demographics }\OtherTok{\textless{}{-}}\NormalTok{ demographics }\SpecialCharTok{|\textgreater{}}
-  \FunctionTok{filter}\NormalTok{(session\_id }\SpecialCharTok{\%in\%}\NormalTok{ eligible\_session\_ids)}
 
 \CommentTok{\# 2. Read the raw file and recreate the eligible participants list}
 \NormalTok{read\_pcibex }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(path) \{}
@@ -1803,7 +1774,7 @@ Data preparation following the analysis plan.
 \NormalTok{    )}
 \NormalTok{\}}
 
-\NormalTok{raw }\OtherTok{\textless{}{-}} \FunctionTok{map}\NormalTok{(files, read\_pcibex) }\SpecialCharTok{|\textgreater{}}
+\NormalTok{raw }\OtherTok{\textless{}{-}} \FunctionTok{map}\NormalTok{(deidentified\_files, read\_pcibex) }\SpecialCharTok{|\textgreater{}}
   \FunctionTok{list\_rbind}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
   \FunctionTok{mutate}\NormalTok{(}
     \AttributeTok{submission =} \FunctionTok{str\_c}\NormalTok{(V1, V2, }\AttributeTok{sep =} \StringTok{":"}\NormalTok{),}
@@ -1962,17 +1933,12 @@ Data preparation following the analysis plan.
 \begin{Highlighting}[]
 \CommentTok{\# Data analysis adapted from Jiang \& Filik (2025)}
 \CommentTok{\# Library}
-\FunctionTok{library}\NormalTok{(tidyverse)}
-\FunctionTok{library}\NormalTok{(lmerTest)}
-\FunctionTok{library}\NormalTok{(lme4)}
-\FunctionTok{library}\NormalTok{(rempsyc)}
-
-\NormalTok{full\_data }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"../data/pilot\_results/analysis\_data.csv"}\NormalTok{)}
+\NormalTok{full\_df }\OtherTok{\textless{}{-}}\NormalTok{ readr}\SpecialCharTok{::}\FunctionTok{read\_csv}\NormalTok{(}\StringTok{"../data/data\_cleaning/analysis\_data.csv"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
 \begin{verbatim}
-Rows: 568 Columns: 8
+Rows: 7330 Columns: 8
 -- Column specification --------------------------------------------------------
 Delimiter: ","
 chr (4): subject, position, context, plausibility
@@ -1984,46 +1950,184 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{full\_data}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-# A tibble: 568 x 8
-   subject  list  item position context     plausibility    CL    RT
-   <chr>   <dbl> <dbl> <chr>    <chr>       <chr>        <dbl> <dbl>
- 1 S003        3     1 critical unrealistic implausible     48   311
- 2 S003        3     1 spill1   unrealistic implausible     48   354
- 3 S003        3     1 spill2   unrealistic implausible     48   323
- 4 S003        3     1 spill3   unrealistic implausible     48   236
- 5 S003        3     1 spill4   unrealistic implausible     48   258
- 6 S003        3     1 spill5   unrealistic implausible     48   260
- 7 S003        3     2 critical realistic   plausible       46   330
- 8 S003        3     2 spill1   realistic   plausible       46   315
- 9 S003        3     2 spill2   realistic   plausible       46   346
-10 S003        3     2 spill3   realistic   plausible       46   295
-# i 558 more rows
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
 \CommentTok{\# Data preprocessing}
 \CommentTok{\# Exclude the extremes for spill region 2 and 3}
 \CommentTok{\# [Spill2]}
-\NormalTok{spill2\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(full\_data, position }\SpecialCharTok{==} \StringTok{"spill2"}\NormalTok{)}
+\NormalTok{spill2\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(full\_df, position }\SpecialCharTok{==} \StringTok{"spill2"}\NormalTok{)}
 \NormalTok{spill2\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill2\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
 \NormalTok{data\_spill2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill2\_2, }
 \NormalTok{                      RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&} 
 \NormalTok{                        RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
 
 \CommentTok{\# [Spill3]}
-\NormalTok{spill3\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(full\_data, position }\SpecialCharTok{==} \StringTok{"spill3"}\NormalTok{)}
+\NormalTok{spill3\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(full\_df, position }\SpecialCharTok{==} \StringTok{"spill3"}\NormalTok{)}
 \NormalTok{spill3\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill3\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
 \NormalTok{data\_spill3 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill3\_2, }
 \NormalTok{                      RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&}
 \NormalTok{                        RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
 
+\CommentTok{\# [Spill5]}
+\NormalTok{spill5\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(full\_df, position }\SpecialCharTok{==} \StringTok{"spill5"}\NormalTok{)}
+\NormalTok{spill5\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill5\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
+\NormalTok{data\_spill5 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill5\_2, }
+\NormalTok{                      RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&}
+\NormalTok{                        RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
+
 \CommentTok{\# Prepare data for lmm analysis}
+\CommentTok{\# [Spill2]}
+\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{context }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{context)}
+\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{context }\OtherTok{\textless{}{-}}\FunctionTok{relevel}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{context,}
+                              \AttributeTok{ref =} \StringTok{"realistic"}\NormalTok{)}
+\FunctionTok{contrasts}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{context) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{)}
+
+\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility)}
+\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility }\OtherTok{\textless{}{-}} \FunctionTok{relevel}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility,}
+                                    \AttributeTok{ref =} \StringTok{"plausible"}\NormalTok{)}
+\FunctionTok{contrasts}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{)}
+
+\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{subject }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{subject)}
+\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{item }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{item)}
+\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{RT }\OtherTok{\textless{}{-}} \FunctionTok{as.numeric}\NormalTok{ (data\_spill2}\SpecialCharTok{$}\NormalTok{RT)}
+
+\NormalTok{data\_spill2 }\OtherTok{\textless{}{-}}\NormalTok{ data\_spill2 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{z\_CL =} \FunctionTok{scale}\NormalTok{(CL)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(subject, item, context, plausibility, z\_CL, RT)}
+
+\CommentTok{\# Fit the model}
+\CommentTok{\# context * plausibility * z\_cl + (1+plausibility|item) + (1|subject)}
+\NormalTok{spill2\_mdl }\OtherTok{\textless{}{-}} \FunctionTok{lmer}\NormalTok{(}\FunctionTok{log}\NormalTok{(RT) }\SpecialCharTok{\textasciitilde{}} \DecValTok{1} \SpecialCharTok{+}\NormalTok{ context }\SpecialCharTok{*}\NormalTok{ plausibility }\SpecialCharTok{*}\NormalTok{z\_CL }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{+}\NormalTok{plausibility}\SpecialCharTok{|}\NormalTok{item) }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{subject),}
+                   \AttributeTok{data =}\NormalTok{ data\_spill2)}
+\FunctionTok{summary}\NormalTok{(spill2\_mdl)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: log(RT) ~ 1 + context * plausibility * z_CL + (1 + plausibility |  
+    item) + (1 | subject)
+   Data: data_spill2
+
+REML criterion at convergence: -46.2
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.7759 -0.6146 -0.0677  0.4753  4.1201 
+
+Random effects:
+ Groups   Name          Variance Std.Dev. Corr  
+ subject  (Intercept)   0.033191 0.18218        
+ item     (Intercept)   0.014337 0.11974        
+          plausibility1 0.001072 0.03274  -0.17 
+ Residual               0.045119 0.21241        
+Number of obs: 1187, groups:  subject, 53; item, 24
+
+Fixed effects:
+                              Estimate Std. Error         df t value Pr(>|t|)
+(Intercept)                  5.530e+00  3.554e-02  5.929e+01 155.615   <2e-16
+context1                    -2.698e-02  1.255e-02  1.104e+03  -2.151   0.0317
+plausibility1                3.206e-02  1.412e-02  2.064e+01   2.270   0.0341
+z_CL                         3.401e-03  2.185e-02  4.034e+01   0.156   0.8771
+context1:plausibility1      -6.286e-02  2.516e-02  1.107e+03  -2.499   0.0126
+context1:z_CL                1.407e-02  1.255e-02  1.107e+03   1.121   0.2624
+plausibility1:z_CL          -1.300e-02  1.458e-02  2.144e+01  -0.892   0.3823
+context1:plausibility1:z_CL -3.161e-03  2.514e-02  1.110e+03  -0.126   0.8999
+                               
+(Intercept)                 ***
+context1                    *  
+plausibility1               *  
+z_CL                           
+context1:plausibility1      *  
+context1:z_CL                  
+plausibility1:z_CL             
+context1:plausibility1:z_CL    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+            (Intr) cntxt1 plsbl1 z_CL   cnt1:1 c1:_CL p1:_CL
+context1    -0.004                                          
+plausiblty1 -0.054 -0.023                                   
+z_CL        -0.003 -0.030  0.061                            
+cntxt1:pls1 -0.005  0.025 -0.021 -0.011                     
+cntxt1:z_CL -0.002  0.000 -0.012 -0.033  0.042              
+plsblt1:_CL  0.010 -0.009 -0.006 -0.110 -0.022 -0.023       
+cntx1:1:_CL -0.001  0.045 -0.013 -0.069  0.005  0.022  0.010
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{spill2\_results }\OtherTok{\textless{}{-}}
+  \FunctionTok{as.data.frame}\NormalTok{(}\FunctionTok{summary}\NormalTok{(spill2\_mdl)}\SpecialCharTok{$}\NormalTok{coefficients)}
+\NormalTok{spill2\_CI }\OtherTok{\textless{}{-}} \FunctionTok{confint}\NormalTok{(spill2\_mdl)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Computing profile confidence intervals ...
+\end{verbatim}
+
+\begin{verbatim}
+Warning in FUN(X[[i]], ...): non-monotonic profile for .sig04
+\end{verbatim}
+
+\begin{verbatim}
+Warning in confint.thpr(pp, level = level, zeta = zeta): bad spline fit for
+.sig04: falling back to linear interpolation
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{spill2\_results}\OtherTok{\textless{}{-}}\FunctionTok{cbind}\NormalTok{(spill2\_results,}
+\NormalTok{                      spill2\_CI[}\DecValTok{4}\SpecialCharTok{:}\DecValTok{11}\NormalTok{,])}
+
+\NormalTok{spill2\_results }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{rownames\_to\_column}\NormalTok{(spill2\_results, }\StringTok{"Fixed effects"}\NormalTok{)}
+\FunctionTok{names}\NormalTok{(spill2\_results) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Fixed effects"}\NormalTok{,}
+                           \StringTok{"β"}\NormalTok{, }\StringTok{"SE"}\NormalTok{, }\StringTok{"df"}\NormalTok{,}
+                           \StringTok{"t"}\NormalTok{, }\StringTok{"p"}\NormalTok{, }\StringTok{"CI\_lower"}\NormalTok{, }\StringTok{"CI\_upper"}\NormalTok{)}
+\NormalTok{spill2\_results }\OtherTok{\textless{}{-}}\NormalTok{ spill2\_results }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{p =} \FunctionTok{p.adjust}\NormalTok{(p, }\AttributeTok{method =} \StringTok{"bonferroni"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\StringTok{"Fixed effects"}\NormalTok{,}
+         \StringTok{"β"}\NormalTok{, }\StringTok{"SE"}\NormalTok{, }\StringTok{"t"}\NormalTok{,}
+         \StringTok{"p"}\NormalTok{, }\StringTok{"CI\_lower"}\NormalTok{, }\StringTok{"CI\_upper"}\NormalTok{)}
+
+\NormalTok{spill2\_results }\OtherTok{\textless{}{-}} \FunctionTok{nice\_table}\NormalTok{(spill2\_results)}
+\FunctionTok{print}\NormalTok{(spill2\_results, }\AttributeTok{preview =} \StringTok{"docx"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+a flextable object.
+col_keys: `Fixed effects`, `β`, `SE`, `t`, `p`, `95% CI` 
+header has 1 row(s) 
+body has 8 row(s) 
+original dataset sample: 
+'data.frame':   8 obs. of  6 variables:
+ $ Fixed effects: chr  "(Intercept)" "context1" "plausibility1" "z_CL" ...
+ $ β            : num  5.53 -0.027 0.0321 0.0034 -0.0629 ...
+ $ SE           : num  0.0355 0.0125 0.0141 0.0218 0.0252 ...
+ $ t            : num  155.615 -2.151 2.27 0.156 -2.499 ...
+ $ p            : num  3.04e-78 2.54e-01 2.73e-01 1.00 1.01e-01 ...
+ $ 95% CI       : chr  "[-1.00, 1.00]" "[0.20, 0.22]" "[5.46, 5.60]" "[-0.05, -0.00]" ...
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data\_spill2 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(plausibility) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarize}\NormalTok{(}\FunctionTok{mean}\NormalTok{(RT))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 2 x 2
+  plausibility `mean(RT)`
+  <fct>             <dbl>
+1 plausible          259.
+2 implausible        265.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
 \CommentTok{\# [Spill3]}
 \NormalTok{data\_spill3}\SpecialCharTok{$}\NormalTok{context }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill3}\SpecialCharTok{$}\NormalTok{context)}
 \NormalTok{data\_spill3}\SpecialCharTok{$}\NormalTok{context }\OtherTok{\textless{}{-}}\FunctionTok{relevel}\NormalTok{(data\_spill3}\SpecialCharTok{$}\NormalTok{context,}
@@ -2060,41 +2164,50 @@ Formula: log(RT) ~ 1 + context * plausibility * z_CL + (1 | item) + (1 |
    Data: data_spill3
 Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 1e+06))
 
-REML criterion at convergence: -5.8
+REML criterion at convergence: -126.8
 
 Scaled residuals: 
-     Min       1Q   Median       3Q      Max 
--2.28534 -0.54972  0.08631  0.44746  2.03441 
+    Min      1Q  Median      3Q     Max 
+-3.4469 -0.6105 -0.0505  0.5162  4.2268 
 
 Random effects:
  Groups   Name        Variance Std.Dev.
- item     (Intercept) 0.006196 0.07871 
- subject  (Intercept) 0.030602 0.17493 
- Residual             0.032053 0.17903 
-Number of obs: 95, groups:  item, 24; subject, 4
+ subject  (Intercept) 0.02794  0.1671  
+ item     (Intercept) 0.01176  0.1085  
+ Residual             0.04268  0.2066  
+Number of obs: 1190, groups:  subject, 53; item, 24
 
 Fixed effects:
-                            Estimate Std. Error       df t value Pr(>|t|)    
-(Intercept)                  5.51450    0.09085  3.19317  60.697 5.33e-06 ***
-context1                    -0.06321    0.03847 73.81094  -1.643    0.105    
-plausibility1                0.03742    0.03914 78.97055   0.956    0.342    
-z_CL                        -0.03543    0.02466 23.65106  -1.437    0.164    
-context1:plausibility1       0.04631    0.07669 72.79596   0.604    0.548    
-context1:z_CL               -0.04620    0.03906 72.94805  -1.183    0.241    
-plausibility1:z_CL           0.05801    0.04089 80.00850   1.419    0.160    
-context1:plausibility1:z_CL  0.04855    0.07781 71.32365   0.624    0.535    
+                              Estimate Std. Error         df t value Pr(>|t|)
+(Intercept)                  5.535e+00  3.248e-02  5.877e+01 170.386   <2e-16
+context1                    -8.282e-03  1.218e-02  1.110e+03  -0.680   0.4965
+plausibility1                3.984e-02  1.208e-02  1.111e+03   3.298   0.0010
+z_CL                         6.018e-03  1.996e-02  4.065e+01   0.302   0.7645
+context1:plausibility1      -2.621e-02  2.439e-02  1.110e+03  -1.075   0.2828
+context1:z_CL               -1.671e-02  1.219e-02  1.112e+03  -1.370   0.1709
+plausibility1:z_CL           2.199e-02  1.246e-02  1.119e+03   1.765   0.0778
+context1:plausibility1:z_CL  6.272e-03  2.446e-02  1.116e+03   0.256   0.7977
+                               
+(Intercept)                 ***
+context1                       
+plausibility1               ** 
+z_CL                           
+context1:plausibility1         
+context1:z_CL                  
+plausibility1:z_CL          .  
+context1:plausibility1:z_CL    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) cntxt1 plsbl1 z_CL   cnt1:1 c1:_CL p1:_CL
-context1    -0.007                                          
-plausiblty1  0.002 -0.013                                   
-z_CL         0.004 -0.051 -0.086                            
-cntxt1:pls1 -0.004  0.019 -0.030  0.015                     
-cntxt1:z_CL -0.010  0.035  0.015 -0.065 -0.121              
-plsblt1:_CL -0.026  0.012  0.011 -0.071 -0.054 -0.093       
-cntx1:1:_CL  0.002 -0.131 -0.062 -0.070 -0.003 -0.082 -0.080
+context1    -0.006                                          
+plausiblty1  0.002 -0.026                                   
+z_CL         0.000 -0.019  0.063                            
+cntxt1:pls1 -0.005  0.027 -0.036 -0.009                     
+cntxt1:z_CL  0.001  0.001 -0.027 -0.034  0.046              
+plsblt1:_CL  0.009 -0.024  0.002 -0.032 -0.010 -0.033       
+cntx1:1:_CL -0.005  0.045 -0.002 -0.070  0.004  0.031  0.007
 \end{verbatim}
 
 \begin{Shaded}
@@ -2135,11 +2248,11 @@ body has 8 row(s)
 original dataset sample: 
 'data.frame':   8 obs. of  6 variables:
  $ Fixed effects: chr  "(Intercept)" "context1" "plausibility1" "z_CL" ...
- $ β            : num  5.5145 -0.0632 0.0374 -0.0354 0.0463 ...
- $ SE           : num  0.0909 0.0385 0.0391 0.0247 0.0767 ...
- $ t            : num  60.697 -1.643 0.956 -1.437 0.604 ...
- $ p            : num  4.27e-05 8.37e-01 1.00 1.00 1.00 ...
- $ 95% CI       : chr  "[5.32, 5.71]" "[-0.14, 0.01]" "[-0.04, 0.11]" "[-0.09, 0.01]" ...
+ $ β            : num  5.53496 -0.00828 0.03984 0.00602 -0.02621 ...
+ $ SE           : num  0.0325 0.0122 0.0121 0.02 0.0244 ...
+ $ t            : num  170.386 -0.68 3.298 0.302 -1.075 ...
+ $ p            : num  5.54e-80 1.00 8.03e-03 1.00 1.00 ...
+ $ 95% CI       : chr  "[5.47, 5.60]" "[-0.03, 0.02]" "[0.02, 0.06]" "[-0.03, 0.05]" ...
 \end{verbatim}
 
 \begin{Shaded}
@@ -2153,89 +2266,96 @@ original dataset sample:
 # A tibble: 2 x 2
   plausibility `mean(RT)`
   <fct>             <dbl>
-1 plausible          252.
-2 implausible        259.
+1 plausible          257.
+2 implausible        267.
 \end{verbatim}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\CommentTok{\# [Spill2]}
-\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{context }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{context)}
-\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{context }\OtherTok{\textless{}{-}}\FunctionTok{relevel}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{context,}
-                              \AttributeTok{ref =} \StringTok{"realistic"}\NormalTok{)}
-\FunctionTok{contrasts}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{context) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{)}
+\CommentTok{\# [Spill 5]}
+\NormalTok{data\_spill5}\SpecialCharTok{$}\NormalTok{context }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{context)}
+\NormalTok{data\_spill5}\SpecialCharTok{$}\NormalTok{context }\OtherTok{\textless{}{-}} \FunctionTok{relevel}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{context, }\AttributeTok{ref =} \StringTok{"realistic"}\NormalTok{)}
+\FunctionTok{contrasts}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{context) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{)}
 
-\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility)}
-\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility }\OtherTok{\textless{}{-}} \FunctionTok{relevel}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility,}
-                                    \AttributeTok{ref =} \StringTok{"plausible"}\NormalTok{)}
-\FunctionTok{contrasts}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{plausibility) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{)}
+\NormalTok{data\_spill5}\SpecialCharTok{$}\NormalTok{plausibility }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{plausibility)}
+\NormalTok{data\_spill5}\SpecialCharTok{$}\NormalTok{plausibility }\OtherTok{\textless{}{-}} \FunctionTok{relevel}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{plausibility, }\AttributeTok{ref =} \StringTok{"plausible"}\NormalTok{)}
+\FunctionTok{contrasts}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{plausibility) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{)}
 
-\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{subject }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{subject)}
-\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{item }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill2}\SpecialCharTok{$}\NormalTok{item)}
-\NormalTok{data\_spill2}\SpecialCharTok{$}\NormalTok{RT }\OtherTok{\textless{}{-}} \FunctionTok{as.numeric}\NormalTok{ (data\_spill2}\SpecialCharTok{$}\NormalTok{RT)}
+\NormalTok{data\_spill5}\SpecialCharTok{$}\NormalTok{subject }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{subject)}
+\NormalTok{data\_spill5}\SpecialCharTok{$}\NormalTok{item }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{item)}
+\NormalTok{data\_spill5}\SpecialCharTok{$}\NormalTok{RT }\OtherTok{\textless{}{-}} \FunctionTok{as.numeric}\NormalTok{(data\_spill5}\SpecialCharTok{$}\NormalTok{RT)}
 
-\NormalTok{data\_spill2 }\OtherTok{\textless{}{-}}\NormalTok{ data\_spill2 }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{data\_spill5 }\OtherTok{\textless{}{-}}\NormalTok{ data\_spill5 }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{mutate}\NormalTok{(}\AttributeTok{z\_CL =} \FunctionTok{scale}\NormalTok{(CL)) }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{select}\NormalTok{(subject, item, context, plausibility, z\_CL, RT)}
 
-\CommentTok{\# Fit the model}
-\CommentTok{\# context * plausibility * z\_cl + (1+plausibility|item) + (1|subject)}
-\NormalTok{spill2\_mdl }\OtherTok{\textless{}{-}} \FunctionTok{lmer}\NormalTok{(}\FunctionTok{log}\NormalTok{(RT) }\SpecialCharTok{\textasciitilde{}} \DecValTok{1} \SpecialCharTok{+}\NormalTok{ context }\SpecialCharTok{*}\NormalTok{ plausibility }\SpecialCharTok{*}\NormalTok{z\_CL }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{+}\NormalTok{plausibility}\SpecialCharTok{|}\NormalTok{item) }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{subject),}
-                   \AttributeTok{data =}\NormalTok{ data\_spill2)}
-\FunctionTok{summary}\NormalTok{(spill2\_mdl)}
+\CommentTok{\# context * plausibility * Z\_CL + (1|item) +(1|subject)}
+\NormalTok{spill5\_mdl }\OtherTok{\textless{}{-}} \FunctionTok{lmer}\NormalTok{(}\FunctionTok{log}\NormalTok{(RT) }\SpecialCharTok{\textasciitilde{}} \DecValTok{1} \SpecialCharTok{+}\NormalTok{ context }\SpecialCharTok{*}\NormalTok{ plausibility }\SpecialCharTok{*}\NormalTok{ z\_CL }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{item) }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{subject),}
+                   \AttributeTok{data =}\NormalTok{ data\_spill5,}
+                   \AttributeTok{control =} \FunctionTok{lmerControl}\NormalTok{(}\AttributeTok{optimizer =} \StringTok{"bobyqa"}\NormalTok{,}
+                                         \AttributeTok{optCtrl =} \FunctionTok{list}\NormalTok{(}\AttributeTok{maxfun =} \FloatTok{1e6}\NormalTok{)))}
+\FunctionTok{summary}\NormalTok{(spill5\_mdl)}
 \end{Highlighting}
 \end{Shaded}
 
 \begin{verbatim}
 Linear mixed model fit by REML. t-tests use Satterthwaite's method [
 lmerModLmerTest]
-Formula: log(RT) ~ 1 + context * plausibility * z_CL + (1 + plausibility |  
-    item) + (1 | subject)
-   Data: data_spill2
+Formula: log(RT) ~ 1 + context * plausibility * z_CL + (1 | item) + (1 |  
+    subject)
+   Data: data_spill5
+Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 1e+06))
 
-REML criterion at convergence: 16.6
+REML criterion at convergence: 144.1
 
 Scaled residuals: 
-     Min       1Q   Median       3Q      Max 
--2.40897 -0.52347  0.03735  0.55921  2.03248 
+    Min      1Q  Median      3Q     Max 
+-3.6575 -0.6528 -0.0226  0.5993  3.5859 
 
 Random effects:
- Groups   Name          Variance Std.Dev. Corr  
- item     (Intercept)   0.01246  0.1116         
-          plausibility1 0.02967  0.1723   -0.23 
- subject  (Intercept)   0.06387  0.2527         
- Residual               0.03248  0.1802         
-Number of obs: 92, groups:  item, 24; subject, 4
+ Groups   Name        Variance Std.Dev.
+ subject  (Intercept) 0.03015  0.1736  
+ item     (Intercept) 0.01425  0.1194  
+ Residual             0.05411  0.2326  
+Number of obs: 1178, groups:  subject, 52; item, 24
 
 Fixed effects:
-                             Estimate Std. Error        df t value Pr(>|t|)    
-(Intercept)                  5.550500   0.130141  3.213267  42.650 1.55e-05 ***
-context1                    -0.043564   0.041703 55.685794  -1.045    0.301    
-plausibility1               -0.002598   0.055145 19.392528  -0.047    0.963    
-z_CL                        -0.046077   0.030773 22.123363  -1.497    0.148    
-context1:plausibility1       0.042172   0.083047 56.251348   0.508    0.614    
-context1:z_CL                0.021105   0.042311 53.581272   0.499    0.620    
-plausibility1:z_CL           0.044337   0.056566 21.076884   0.784    0.442    
-context1:plausibility1:z_CL  0.222348   0.084528 55.019569   2.630    0.011 *  
+                              Estimate Std. Error         df t value Pr(>|t|)
+(Intercept)                  5.686e+00  3.493e-02  5.698e+01 162.776   <2e-16
+context1                    -3.287e-02  1.374e-02  1.101e+03  -2.392   0.0169
+plausibility1                2.656e-02  1.365e-02  1.102e+03   1.945   0.0520
+z_CL                         2.007e-02  2.234e-02  3.838e+01   0.898   0.3746
+context1:plausibility1      -4.350e-02  2.755e-02  1.101e+03  -1.579   0.1146
+context1:z_CL               -2.077e-02  1.378e-02  1.103e+03  -1.507   0.1321
+plausibility1:z_CL          -9.674e-03  1.413e-02  1.112e+03  -0.685   0.4937
+context1:plausibility1:z_CL -1.883e-02  2.762e-02  1.106e+03  -0.682   0.4954
+                               
+(Intercept)                 ***
+context1                    *  
+plausibility1               .  
+z_CL                           
+context1:plausibility1         
+context1:z_CL                  
+plausibility1:z_CL             
+context1:plausibility1:z_CL    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Correlation of Fixed Effects:
             (Intr) cntxt1 plsbl1 z_CL   cnt1:1 c1:_CL p1:_CL
-context1    -0.005                                          
-plausiblty1 -0.026 -0.016                                   
-z_CL         0.004 -0.064 -0.071                            
-cntxt1:pls1 -0.004  0.010 -0.013  0.029                     
-cntxt1:z_CL -0.009  0.040  0.025 -0.075 -0.161              
-plsblt1:_CL -0.025  0.033  0.003 -0.170 -0.067 -0.083       
-cntx1:1:_CL  0.005 -0.167 -0.057 -0.068  0.028 -0.113 -0.074
+context1    -0.003                                          
+plausiblty1 -0.001 -0.020                                   
+z_CL         0.001 -0.021  0.059                            
+cntxt1:pls1 -0.004  0.005 -0.020 -0.014                     
+cntxt1:z_CL -0.002 -0.003 -0.035 -0.026  0.039              
+plsblt1:_CL  0.008 -0.032  0.001 -0.035 -0.022 -0.030       
+cntx1:1:_CL -0.007  0.042 -0.014 -0.064  0.004 -0.002  0.016
 \end{verbatim}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{spill2\_results }\OtherTok{\textless{}{-}}
-  \FunctionTok{as.data.frame}\NormalTok{(}\FunctionTok{summary}\NormalTok{(spill2\_mdl)}\SpecialCharTok{$}\NormalTok{coefficients)}
-\NormalTok{spill2\_CI }\OtherTok{\textless{}{-}} \FunctionTok{confint}\NormalTok{(spill2\_mdl)}
+\NormalTok{spill5\_results }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(}\FunctionTok{summary}\NormalTok{(spill5\_mdl)}\SpecialCharTok{$}\NormalTok{coefficients)}
+\NormalTok{spill5\_CI }\OtherTok{\textless{}{-}} \FunctionTok{confint}\NormalTok{(spill5\_mdl)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2243,60 +2363,22 @@ cntx1:1:_CL  0.005 -0.167 -0.057 -0.068  0.028 -0.113 -0.074
 Computing profile confidence intervals ...
 \end{verbatim}
 
-\begin{verbatim}
-Warning in FUN(X[[i]], ...): non-monotonic profile for .sig03
-\end{verbatim}
-
-\begin{verbatim}
-Warning in nextpar(mat, cc, i, delta, lowcut, upcut): unexpected decrease in
-profile: using minstep
-Warning in nextpar(mat, cc, i, delta, lowcut, upcut): unexpected decrease in
-profile: using minstep
-Warning in nextpar(mat, cc, i, delta, lowcut, upcut): unexpected decrease in
-profile: using minstep
-Warning in nextpar(mat, cc, i, delta, lowcut, upcut): unexpected decrease in
-profile: using minstep
-Warning in nextpar(mat, cc, i, delta, lowcut, upcut): unexpected decrease in
-profile: using minstep
-\end{verbatim}
-
-\begin{verbatim}
-Warning in profile.merMod(object, which = parm, signames = signames, ...):
-non-monotonic profile for (Intercept)
-\end{verbatim}
-
-\begin{verbatim}
-Warning in confint.thpr(pp, level = level, zeta = zeta): bad spline fit for
-.sig03: falling back to linear interpolation
-\end{verbatim}
-
-\begin{verbatim}
-Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
-collapsing to unique 'x' values
-\end{verbatim}
-
-\begin{verbatim}
-Warning in confint.thpr(pp, level = level, zeta = zeta): bad spline fit for
-(Intercept): falling back to linear interpolation
-\end{verbatim}
-
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{spill2\_results}\OtherTok{\textless{}{-}}\FunctionTok{cbind}\NormalTok{(spill2\_results,}
-\NormalTok{                      spill2\_CI[}\DecValTok{4}\SpecialCharTok{:}\DecValTok{11}\NormalTok{,])}
-
-\NormalTok{spill2\_results }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{rownames\_to\_column}\NormalTok{(spill2\_results, }\StringTok{"Fixed effects"}\NormalTok{)}
-\FunctionTok{names}\NormalTok{(spill2\_results) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Fixed effects"}\NormalTok{,}
+\NormalTok{spill5\_results }\OtherTok{\textless{}{-}} \FunctionTok{cbind}\NormalTok{(spill5\_results, spill5\_CI[}\DecValTok{4}\SpecialCharTok{:}\DecValTok{11}\NormalTok{,])}
+\NormalTok{spill5\_results }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{rownames\_to\_column}\NormalTok{(spill5\_results, }\StringTok{"Fixed effects"}\NormalTok{)}
+\FunctionTok{names}\NormalTok{(spill5\_results) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Fixed effects"}\NormalTok{,}
                            \StringTok{"β"}\NormalTok{, }\StringTok{"SE"}\NormalTok{, }\StringTok{"df"}\NormalTok{,}
                            \StringTok{"t"}\NormalTok{, }\StringTok{"p"}\NormalTok{, }\StringTok{"CI\_lower"}\NormalTok{, }\StringTok{"CI\_upper"}\NormalTok{)}
-\NormalTok{spill2\_results }\OtherTok{\textless{}{-}}\NormalTok{ spill2\_results }\SpecialCharTok{\%\textgreater{}\%}
+
+\NormalTok{spill5\_results }\OtherTok{\textless{}{-}}\NormalTok{ spill5\_results }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{mutate}\NormalTok{(}\AttributeTok{p =} \FunctionTok{p.adjust}\NormalTok{(p, }\AttributeTok{method =} \StringTok{"bonferroni"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{select}\NormalTok{(}\StringTok{"Fixed effects"}\NormalTok{,}
          \StringTok{"β"}\NormalTok{, }\StringTok{"SE"}\NormalTok{, }\StringTok{"t"}\NormalTok{,}
          \StringTok{"p"}\NormalTok{, }\StringTok{"CI\_lower"}\NormalTok{, }\StringTok{"CI\_upper"}\NormalTok{)}
 
-\NormalTok{spill2\_results }\OtherTok{\textless{}{-}} \FunctionTok{nice\_table}\NormalTok{(spill2\_results)}
-\FunctionTok{print}\NormalTok{(spill2\_results, }\AttributeTok{preview =} \StringTok{"docx"}\NormalTok{)}
+\NormalTok{spill5\_results }\OtherTok{\textless{}{-}} \FunctionTok{nice\_table}\NormalTok{(spill5\_results)}
+\FunctionTok{print}\NormalTok{(spill5\_results, }\AttributeTok{preview =} \StringTok{"docx"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2308,17 +2390,17 @@ body has 8 row(s)
 original dataset sample: 
 'data.frame':   8 obs. of  6 variables:
  $ Fixed effects: chr  "(Intercept)" "context1" "plausibility1" "z_CL" ...
- $ β            : num  5.5505 -0.0436 -0.0026 -0.0461 0.0422 ...
- $ SE           : num  0.1301 0.0417 0.0551 0.0308 0.083 ...
- $ t            : num  42.6499 -1.0446 -0.0471 -1.4973 0.5078 ...
- $ p            : num  0.000124 1 1 1 1 ...
- $ 95% CI       : chr  "[0.12, 0.54]" "[0.14, 0.22]" "[5.26, 5.84]" "[-0.12, 0.04]" ...
+ $ β            : num  5.6859 -0.0329 0.0266 0.0201 -0.0435 ...
+ $ SE           : num  0.0349 0.0137 0.0137 0.0223 0.0275 ...
+ $ t            : num  162.776 -2.392 1.945 0.898 -1.579 ...
+ $ p            : num  8.02e-77 1.35e-01 4.16e-01 1.00 9.17e-01 ...
+ $ 95% CI       : chr  "[5.62, 5.75]" "[-0.06, -0.01]" "[-0.00, 0.05]" "[-0.02, 0.06]" ...
 \end{verbatim}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{data\_spill2 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(plausibility) }\SpecialCharTok{\%\textgreater{}\%}
-  \FunctionTok{summarize}\NormalTok{(}\FunctionTok{mean}\NormalTok{(RT))}
+\NormalTok{data\_spill5 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(plausibility) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{mean}\NormalTok{(RT))}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2326,9 +2408,163 @@ original dataset sample:
 # A tibble: 2 x 2
   plausibility `mean(RT)`
   <fct>             <dbl>
-1 plausible          268.
-2 implausible        267.
+1 plausible          305.
+2 implausible        312.
 \end{verbatim}
+
+\subsubsection{Plot}\label{plot}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# package}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\CommentTok{\# Plotting for the replication results}
+\NormalTok{data }\OtherTok{\textless{}{-}}\NormalTok{ full\_df}
+
+\CommentTok{\# Data preprocessing}
+\CommentTok{\# [Critical]}
+\NormalTok{critical\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(data, position }\SpecialCharTok{==} \StringTok{"critical"}\NormalTok{)}
+\NormalTok{critical\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(critical\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
+\NormalTok{data\_critical }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(critical\_2,}
+\NormalTok{                        RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
+
+\CommentTok{\#[Spill1]}
+\NormalTok{spill1\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(data, position }\SpecialCharTok{==} \StringTok{"spill1"}\NormalTok{)}
+\NormalTok{spill1\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill1\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
+\NormalTok{data\_spill1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill1\_2,}
+\NormalTok{                        RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
+
+\CommentTok{\#[Spill2]}
+\NormalTok{spill2\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(data, position }\SpecialCharTok{==} \StringTok{"spill2"}\NormalTok{)}
+\NormalTok{spill2\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill2\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
+\NormalTok{data\_spill2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill2\_2,}
+\NormalTok{                      RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
+
+\CommentTok{\#[Spill3]}
+\NormalTok{spill3\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(data, position }\SpecialCharTok{==} \StringTok{"spill3"}\NormalTok{)}
+\NormalTok{spill3\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill3\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
+\NormalTok{data\_spill3 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill3\_2,}
+\NormalTok{                      RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
+
+\CommentTok{\#[Spill4]}
+\NormalTok{spill4\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(data, position }\SpecialCharTok{==} \StringTok{"spill4"}\NormalTok{)}
+\NormalTok{spill4\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill4\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
+\NormalTok{data\_spill4 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill4\_2,}
+\NormalTok{                      RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
+
+\CommentTok{\#[Spill5]}
+\NormalTok{spill5\_1 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(data, position }\SpecialCharTok{==} \StringTok{"spill5"}\NormalTok{)}
+\NormalTok{spill5\_2 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill5\_1, RT }\SpecialCharTok{\textless{}} \DecValTok{5000} \SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \DecValTok{100}\NormalTok{)}
+\NormalTok{data\_spill5 }\OtherTok{\textless{}{-}} \FunctionTok{filter}\NormalTok{(spill5\_2,}
+\NormalTok{                      RT }\SpecialCharTok{\textless{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT) }\SpecialCharTok{\&}\NormalTok{ RT }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT))}
+
+\CommentTok{\# structure}
+\NormalTok{region\_order }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"critical"}\NormalTok{, }\StringTok{"spill1"}\NormalTok{, }\StringTok{"spill2"}\NormalTok{, }\StringTok{"spill3"}\NormalTok{, }\StringTok{"spill4"}\NormalTok{, }\StringTok{"spill5"}\NormalTok{)}
+\NormalTok{condition\_order }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"realistic{-}plausible"}\NormalTok{, }\StringTok{"realistic{-}implausible"}\NormalTok{, }\StringTok{"unrealistic{-}plausible"}\NormalTok{, }\StringTok{"unrealistic{-}implausible"}\NormalTok{)}
+
+
+\NormalTok{add\_condition }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(sth) \{}
+\NormalTok{  sth}\SpecialCharTok{$}\NormalTok{position }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(sth}\SpecialCharTok{$}\NormalTok{position, }\AttributeTok{levels =}\NormalTok{ region\_order)}
+\NormalTok{  sth}\SpecialCharTok{$}\NormalTok{condition }\OtherTok{\textless{}{-}} \FunctionTok{paste}\NormalTok{(}
+    \FunctionTok{str\_to\_lower}\NormalTok{(}\FunctionTok{str\_trim}\NormalTok{(sth}\SpecialCharTok{$}\NormalTok{context)),}
+    \FunctionTok{str\_to\_lower}\NormalTok{(}\FunctionTok{str\_trim}\NormalTok{(sth}\SpecialCharTok{$}\NormalTok{plausibility)),}
+    \AttributeTok{sep =} \StringTok{"{-}"}
+\NormalTok{  )}
+\NormalTok{  sth}
+\NormalTok{\}}
+
+\NormalTok{data\_critical }\OtherTok{\textless{}{-}} \FunctionTok{add\_condition}\NormalTok{(data\_critical)}
+\NormalTok{data\_spill1 }\OtherTok{\textless{}{-}} \FunctionTok{add\_condition}\NormalTok{(data\_spill1)}
+\NormalTok{data\_spill2 }\OtherTok{\textless{}{-}} \FunctionTok{add\_condition}\NormalTok{(data\_spill2)}
+\NormalTok{data\_spill3 }\OtherTok{\textless{}{-}} \FunctionTok{add\_condition}\NormalTok{(data\_spill3)}
+\NormalTok{data\_spill4 }\OtherTok{\textless{}{-}} \FunctionTok{add\_condition}\NormalTok{(data\_spill4)}
+\NormalTok{data\_spill5 }\OtherTok{\textless{}{-}} \FunctionTok{add\_condition}\NormalTok{(data\_spill5)}
+
+\NormalTok{plot\_data }\OtherTok{\textless{}{-}} \FunctionTok{bind\_rows}\NormalTok{(data\_critical, data\_spill1, data\_spill2, data\_spill3, data\_spill4, data\_spill5)}
+
+\NormalTok{plot\_summary }\OtherTok{\textless{}{-}}\NormalTok{ plot\_data }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{condition =} \FunctionTok{factor}\NormalTok{(condition, }\AttributeTok{levels =}\NormalTok{ condition\_order)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(subject, position, condition) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{subject\_mean  =} \FunctionTok{mean}\NormalTok{(RT), ,}\AttributeTok{groups =} \StringTok{"drop"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(position, condition) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{mean\_rt =} \FunctionTok{mean}\NormalTok{(subject\_mean),}
+    \AttributeTok{n\_subjects =} \FunctionTok{n}\NormalTok{(),}
+    \AttributeTok{se =} \FunctionTok{sd}\NormalTok{(subject\_mean) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n\_subjects),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{ci\_half\_width =} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, }\AttributeTok{df =} \FunctionTok{pmax}\NormalTok{(n\_subjects }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)) }\SpecialCharTok{*}\NormalTok{ se,}
+    \AttributeTok{ci\_low =}\NormalTok{ mean\_rt }\SpecialCharTok{{-}}\NormalTok{ ci\_half\_width,}
+    \AttributeTok{ci\_high =}\NormalTok{ mean\_rt }\SpecialCharTok{+}\NormalTok{ ci\_half\_width}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+`summarise()` has regrouped the output.
+i Summaries were computed grouped by subject, position, and condition.
+i Output is grouped by subject and position.
+i Use `summarise(.groups = "drop_last")` to silence this message.
+i Use `summarise(.by = c(subject, position, condition))` for per-operation
+  grouping (`?dplyr::dplyr_by`) instead.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# visualization}
+\NormalTok{rt\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(}
+\NormalTok{  plot\_summary,}
+  \FunctionTok{aes}\NormalTok{(}
+    \AttributeTok{x =}\NormalTok{ position, }\AttributeTok{y =}\NormalTok{ mean\_rt, }\AttributeTok{group =}\NormalTok{ condition,}
+    \AttributeTok{color =}\NormalTok{ condition, }\AttributeTok{linetype =}\NormalTok{ condition}
+\NormalTok{  )) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{linewidth =} \FloatTok{0.9}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_errorbar}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{ymin =}\NormalTok{ ci\_low, }\AttributeTok{ymax =}\NormalTok{ ci\_high),}
+    \AttributeTok{width =} \FloatTok{0.10}\NormalTok{, }\AttributeTok{linewidth =} \FloatTok{0.65}\NormalTok{,}
+    \AttributeTok{linetype =} \StringTok{"solid"}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{,}
+    \AttributeTok{show.legend =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \FloatTok{2.5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\DecValTok{240}\NormalTok{, }\DecValTok{340}\NormalTok{, }\AttributeTok{by =} \DecValTok{20}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{coord\_cartesian}\NormalTok{(}\AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{225}\NormalTok{, }\DecValTok{350}\NormalTok{), }\AttributeTok{expand =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_discrete}\NormalTok{(}\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"critical"}\NormalTok{, }\StringTok{"spill1"}\NormalTok{, }\StringTok{"spill2"}\NormalTok{, }\StringTok{"spill3"}\NormalTok{, }\StringTok{"spill4"}\NormalTok{, }\StringTok{"spill5"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}
+    \AttributeTok{name =} \StringTok{"conditions"}\NormalTok{,}
+    \AttributeTok{values =} \FunctionTok{setNames}\NormalTok{(}
+      \FunctionTok{c}\NormalTok{(}\StringTok{"black"}\NormalTok{, }\StringTok{"black"}\NormalTok{, }\StringTok{"grey"}\NormalTok{, }\StringTok{"grey"}\NormalTok{), condition\_order}
+\NormalTok{    )) }\SpecialCharTok{+}
+  \FunctionTok{scale\_linetype\_manual}\NormalTok{(}
+    \AttributeTok{name =} \StringTok{"conditions"}\NormalTok{,}
+    \AttributeTok{values =} \FunctionTok{setNames}\NormalTok{(}
+      \FunctionTok{c}\NormalTok{(}\StringTok{"solid"}\NormalTok{, }\StringTok{"dashed"}\NormalTok{, }\StringTok{"solid"}\NormalTok{, }\StringTok{"dashed"}\NormalTok{), condition\_order}
+\NormalTok{    )) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \ConstantTok{NULL}\NormalTok{, }\AttributeTok{y =} \StringTok{"Reading times (ms)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_classic}\NormalTok{()}
+
+\FunctionTok{ggsave}\NormalTok{(}\StringTok{"rt\_plot.png"}\NormalTok{, rt\_plot,}
+       \AttributeTok{width =} \DecValTok{10}\NormalTok{, }\AttributeTok{height =} \DecValTok{6}\NormalTok{,}
+       \AttributeTok{dpi =} \DecValTok{300}\NormalTok{)}
+
+\CommentTok{\# Side{-}by{-}side layout}
+\CommentTok{\#| layout{-}ncol: 2}
+\CommentTok{\#| echo: false}
+\CommentTok{\#| }
+\CommentTok{\# Importing the original plot}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{include\_graphics}\NormalTok{(}\StringTok{"../original\_paper/Figure2.png"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=5.35in,height=\textheight,keepaspectratio]{../original_paper/Figure2.png}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(rt\_plot)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Replication-Report_files/figure-pdf/Visualization-2.pdf}}
 
 The analyses as specified in the analysis plan.
 
@@ -2336,28 +2572,207 @@ The analyses as specified in the analysis plan.
 
 \subsubsection{Exploratory analyses}\label{exploratory-analyses}
 
-Any follow-up analyses desired (not required).
+Comparing the overal reading times between the orignal study and the
+replication project.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{regions }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"critical"}\NormalTok{, }\FunctionTok{paste0}\NormalTok{(}\StringTok{"spill"}\NormalTok{, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{))}
+
+\NormalTok{original\_rt }\OtherTok{\textless{}{-}}\NormalTok{ readr}\SpecialCharTok{::}\FunctionTok{read\_csv}\NormalTok{(}\StringTok{"../original\_paper/data/rawdata.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Rows: 14976 Columns: 8
+-- Column specification --------------------------------------------------------
+Delimiter: ","
+chr (3): position, context, plausibility
+dbl (5): subject, list, item, CL, RT
+
+i Use `spec()` to retrieve the full column specification for this data.
+i Specify the column types or set `show_col_types = FALSE` to quiet this message.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{replication\_rt }\OtherTok{\textless{}{-}}\NormalTok{ readr}\SpecialCharTok{::}\FunctionTok{read\_csv}\NormalTok{(}\StringTok{"../data/data\_cleaning/analysis\_data.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Rows: 7330 Columns: 8
+-- Column specification --------------------------------------------------------
+Delimiter: ","
+chr (4): subject, position, context, plausibility
+dbl (4): list, item, CL, RT
+
+i Use `spec()` to retrieve the full column specification for this data.
+i Specify the column types or set `show_col_types = FALSE` to quiet this message.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Without trimming}
+\NormalTok{region\_rt\_no\_trim }\OtherTok{\textless{}{-}} \FunctionTok{bind\_rows}\NormalTok{(}
+  \AttributeTok{original =}\NormalTok{ original\_rt }\SpecialCharTok{|\textgreater{}} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{subject =} \FunctionTok{as.character}\NormalTok{(subject)),}
+  \AttributeTok{replication =}\NormalTok{ replication\_rt }\SpecialCharTok{|\textgreater{}} \FunctionTok{mutate}\NormalTok{(subject, }\FunctionTok{as.character}\NormalTok{(subject)),}
+  \AttributeTok{.id =} \StringTok{"study"}
+\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{region =} \FunctionTok{if\_else}\NormalTok{(position }\SpecialCharTok{==} \StringTok{"critical"}\NormalTok{, }\StringTok{"critical"}\NormalTok{, }\StringTok{"spillover"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(study, subject, region) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_rt =} \FunctionTok{mean}\NormalTok{(RT), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{pivot\_wider}\NormalTok{(}\AttributeTok{names\_from =}\NormalTok{ region, }\AttributeTok{values\_from =}\NormalTok{ mean\_rt) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{drop\_na}\NormalTok{(critical, spillover) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{spillover\_minus\_critical =}\NormalTok{ spillover }\SpecialCharTok{{-}}\NormalTok{ critical)}
+
+\CommentTok{\# Does the replication{-}original difference vary by region?}
+\FunctionTok{t.test}\NormalTok{(spillover\_minus\_critical }\SpecialCharTok{\textasciitilde{}}\NormalTok{ study, }\AttributeTok{data =}\NormalTok{ region\_rt\_no\_trim)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Welch Two Sample t-test
+
+data:  spillover_minus_critical by study
+t = 2.5926, df = 138.43, p-value = 0.01055
+alternative hypothesis: true difference in means between group original and group replication is not equal to 0
+95 percent confidence interval:
+  4.294539 31.894854
+sample estimates:
+   mean in group original mean in group replication 
+                 43.21314                  25.11844 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# How large is the difference in each region?}
+\NormalTok{region\_rt\_no\_trim }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(study) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{n =} \FunctionTok{n}\NormalTok{(),}
+    \AttributeTok{critical\_ms =} \FunctionTok{mean}\NormalTok{(critical),}
+    \AttributeTok{spillover\_ms =} \FunctionTok{mean}\NormalTok{(spillover),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 2 x 4
+  study           n critical_ms spillover_ms
+  <chr>       <int>       <dbl>        <dbl>
+1 original      104        261.         304.
+2 replication    53        258.         283.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# With trimming}
+\NormalTok{trim\_rt }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(data) \{}
+\NormalTok{  data }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{filter}\NormalTok{(position }\SpecialCharTok{\%in\%}\NormalTok{ regions, }\FunctionTok{between}\NormalTok{(RT, }\DecValTok{100}\NormalTok{, }\DecValTok{5000}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{filter}\NormalTok{(}\FunctionTok{between}\NormalTok{(RT, }\FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{{-}} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT),}
+                   \FunctionTok{mean}\NormalTok{(RT) }\SpecialCharTok{+} \FloatTok{2.5} \SpecialCharTok{*} \FunctionTok{sd}\NormalTok{(RT)))}
+\NormalTok{\}}
+
+\NormalTok{original\_rt\_t }\OtherTok{\textless{}{-}} \FunctionTok{trim\_rt}\NormalTok{(original\_rt)}
+\NormalTok{replication\_rt\_t }\OtherTok{\textless{}{-}} \FunctionTok{trim\_rt}\NormalTok{(replication\_rt)}
+
+\NormalTok{region\_rt\_trim }\OtherTok{\textless{}{-}} \FunctionTok{bind\_rows}\NormalTok{(}
+  \AttributeTok{original\_t =}\NormalTok{ original\_rt\_t }\SpecialCharTok{|\textgreater{}} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{subject =} \FunctionTok{as.character}\NormalTok{(subject)),}
+  \AttributeTok{replication\_t =}\NormalTok{ replication\_rt\_t }\SpecialCharTok{|\textgreater{}} \FunctionTok{mutate}\NormalTok{(subject, }\FunctionTok{as.character}\NormalTok{(subject)),}
+  \AttributeTok{.id =} \StringTok{"study"}
+\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{region =} \FunctionTok{if\_else}\NormalTok{(position }\SpecialCharTok{==} \StringTok{"critical"}\NormalTok{, }\StringTok{"critical"}\NormalTok{, }\StringTok{"spillover"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(study, subject, region) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_rt =} \FunctionTok{mean}\NormalTok{(RT), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{pivot\_wider}\NormalTok{(}\AttributeTok{names\_from =}\NormalTok{ region, }\AttributeTok{values\_from =}\NormalTok{ mean\_rt) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{drop\_na}\NormalTok{(critical, spillover) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{spillover\_minus\_critical =}\NormalTok{ spillover }\SpecialCharTok{{-}}\NormalTok{ critical)}
+
+\CommentTok{\# Does the replication{-}original difference vary by region?}
+\FunctionTok{t.test}\NormalTok{(spillover\_minus\_critical }\SpecialCharTok{\textasciitilde{}}\NormalTok{ study, }\AttributeTok{data =}\NormalTok{ region\_rt\_trim)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Welch Two Sample t-test
+
+data:  spillover_minus_critical by study
+t = 0.92951, df = 114.92, p-value = 0.3546
+alternative hypothesis: true difference in means between group original_t and group replication_t is not equal to 0
+95 percent confidence interval:
+ -3.570595  9.884367
+sample estimates:
+   mean in group original_t mean in group replication_t 
+                   24.59582                    21.43893 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# How large is the difference in each region?}
+\NormalTok{region\_rt\_trim }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(study) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{n =} \FunctionTok{n}\NormalTok{(),}
+    \AttributeTok{critical\_ms =} \FunctionTok{mean}\NormalTok{(critical),}
+    \AttributeTok{spillover\_ms =} \FunctionTok{mean}\NormalTok{(spillover),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 2 x 4
+  study             n critical_ms spillover_ms
+  <chr>         <int>       <dbl>        <dbl>
+1 original_t      104        257.         282.
+2 replication_t    53        251.         273.
+\end{verbatim}
 
 \subsection{Discussion}\label{discussion}
 
 \subsubsection{Summary of Replication
 Attempt}\label{summary-of-replication-attempt}
 
-Open the discussion section with a paragraph summarizing the primary
-result from the confirmatory analysis and the assessment of whether it
-replicated, partially replicated, or failed to replicate the original
-result.
+The replication reproduced the primary plausibility effect at Spill3
+(Original β = .05, p = \textless.001; Replication β = .04, p = .008).
+The plausibility effect at Spill 2 and the context-by-plausibility
+interaction at Spill 5 were in the same direction as in the original
+study, but both estimates were smaller and neither reached significance.
+The smaller replication sample may have limited the precision of these
+estimates. The power analysis estimated 84.9\% power with 53
+participants to detect the original Spill 2 effect at an unadjusted α of
+.05. The final reading time analyses included 53 participants after
+exclusions.
+
+Reading times were descriptively shorter in the replication, raising the
+possibility that a processing effect with a similar time course in
+milliseconds could appear at a later word position. In an exploratory
+analysis, we examined whether the difference between mean spillover and
+critical word reading times varied across studies. After trimming the
+RTs, spillover words were on average 24.60 ms slower than the critical
+word in the original study and 21.44 ms slower in the replication. The
+estimated difference in slowdown was 3.16 ms (original minus
+replication), 95\% CI {[}-3.57, 9.88{]}, t(114.92) = 0.93, p = .355.
+With the raw data, that is, without RT trimming, the estimated
+difference was larger (18.09 ms), 95\% CI {[}4.29, 31.89{]}, t(138.43) =
+2.59, p = .01. Because the comparison pooled across plausibility
+conditions and spillover positions, it leaves open whether the
+plausibility effect emerged at a later word position.
 
 \subsubsection{Commentary}\label{commentary}
 
-Add open-ended commentary (if any) reflecting (a) insights from
-follow-up exploratory analysis, (b) assessment of the meaning of the
-replication (or not) - e.g., for a failure to replicate, are the
-differences between original and present study ones that definitely,
-plausibly, or are unlikely to have been moderators of the result, and
-(c) discussion of any objections or challenges raised by the current and
-original authors about the replication attempt. None of these need to be
-long.
+In the figure, the descriptive means showed a plausible cost in
+realistic contexts at Spill2 and Spill 5, consistent with the original
+study. At Spill5, the context-by-plausibility interaction was also in
+the original direction, although the evidence for a reversal in
+unrealistic context was inconclusive. A larger replication sample would
+yield more precise estimates of these effects. Two details
 
 
 
